@@ -4,6 +4,23 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { handleProxyRequest } from './src/server/proxyHandler';
+
+function webProxyPlugin(): Plugin {
+  return {
+    name: 'aether-web-proxy',
+    configureServer(server) {
+      server.middlewares.use('/api/proxy', (req, res) => {
+        void handleProxyRequest(req, res);
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use('/api/proxy', (req, res) => {
+        void handleProxyRequest(req, res);
+      });
+    },
+  };
+}
 
 function pyodideAssetsPlugin(): Plugin {
   const pyodideFiles = [
@@ -62,6 +79,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      webProxyPlugin(),
       pyodideAssetsPlugin(),
       VitePWA({
         registerType: 'autoUpdate',
