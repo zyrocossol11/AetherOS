@@ -1,0 +1,6 @@
+{
+  "name": "AetherOS",
+  "description": "Browser-native glassmorphic operating system with persistent OPFS disk, POSIX shell, JS and Python WebAssembly runtimes, and full productivity suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
